@@ -1,373 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Career Path Evaluation Survey</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
-        }
-        
-        .gradient-bg {
-            background: linear-gradient(135deg, #007CF0, #00DFD8);
-        }
-        
-        .section-card {
-            transition: all 0.3s ease;
-            border-left: 4px solid transparent;
-        }
-        
-        .section-card:hover {
-            border-left-color: #007CF0;
-            transform: translateY(-2px);
-        }
-        
-        .radio-option-label {
-            transition: all 0.2s ease;
-            border: 1px solid #e5e7eb;
-        }
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
-        .radio-option input:checked + .radio-option-label {
-            background-color: #007CF0;
-            color: white;
-            border-color: #007CF0;
-            transform: scale(1.05);
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #007cf0, #00dfd8);
+      }
+
+      .section-card {
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+      }
+
+      .section-card:hover {
+        border-left-color: #007cf0;
+        transform: translateY(-2px);
+      }
+
+      .radio-option-label {
+        transition: all 0.2s ease;
+        border: 1px solid #e5e7eb;
+      }
+
+      .radio-option input:checked + .radio-option-label {
+        background-color: #007cf0;
+        color: white;
+        border-color: #007cf0;
+        transform: scale(1.05);
+      }
+
+      .progress-bar {
+        transition: width 0.3s ease;
+      }
+
+      .result-card {
+        animation: slideUp 0.5s ease-out;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
         }
-        
-        .progress-bar {
-            transition: width 0.3s ease;
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
-        
-        .result-card {
-            animation: slideUp 0.5s ease-out;
+      }
+
+      .green-light {
+        background: linear-gradient(135deg, #10b981, #065f46);
+      }
+
+      .yellow-light {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+      }
+
+      .red-light {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+      }
+
+      .user-info-section {
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
         }
-        
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        to {
+          opacity: 1;
         }
-        
-        .green-light {
-            background: linear-gradient(135deg, #10b981, #065f46);
-        }
-        
-        .yellow-light {
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-        }
-        
-        .red-light {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
-        }
+      }
     </style>
-</head>
-<body class="bg-gray-50 min-h-screen">
+  </head>
+  <body class="bg-gray-50 min-h-screen">
     <!-- Header -->
     <header class="gradient-bg text-white py-12">
-        <div class="max-w-4xl mx-auto px-6">
-            <h1 class="text-3xl md:text-4xl font-bold text-center mb-4">Career Path Evaluation Survey</h1>
-            <p class="text-base md:text-lg text-center opacity-90 max-w-2xl mx-auto">
-                Discover if your career choice aligns with your interests, skills, values, and lifestyle goals
-            </p>
-        </div>
+      <div class="max-w-4xl mx-auto px-6">
+        <h1 class="text-3xl md:text-4xl font-bold text-center mb-4">
+          Career Path Evaluation Survey
+        </h1>
+        <p
+          class="text-base md:text-lg text-center opacity-90 max-w-2xl mx-auto"
+        >
+          Discover if your career choice aligns with your interests, skills,
+          values, and lifestyle goals
+        </p>
+      </div>
     </header>
 
+    <!-- User Information Section -->
+    <div
+      id="userInfoSection"
+      class="user-info-section max-w-4xl mx-auto px-6 mt-8"
+    >
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">
+          Let's Get Started!
+        </h2>
+        <p class="text-gray-600 text-center mb-8">
+          Tell us a bit about yourself to personalize your experience
+        </p>
+
+        <form id="userInfoForm" class="max-w-2xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label
+                for="firstName"
+                class="block text-sm font-medium text-gray-700 mb-2"
+                >First Name *</label
+              >
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+            <div>
+              <label
+                for="lastName"
+                class="block text-sm font-medium text-gray-700 mb-2"
+                >Last Name *</label
+              >
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label
+              for="email"
+              class="block text-sm font-medium text-gray-700 mb-2"
+              >Email Address *</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+
+          <div class="mb-8">
+            <label
+              for="careerInterest"
+              class="block text-sm font-medium text-gray-700 mb-2"
+              >Career You're Considering *</label
+            >
+            <input
+              type="text"
+              id="careerInterest"
+              name="careerInterest"
+              required
+              placeholder="e.g., Software Developer, Marketing Manager, Teacher, etc."
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+            <p class="text-sm text-gray-500 mt-2">
+              Enter the specific career path you want to evaluate
+            </p>
+          </div>
+
+          <div class="text-center">
+            <button
+              type="submit"
+              class="bg-gradient-to-r from-blue-600 to-teal-600 text-white font-bold py-3 px-12 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+            >
+              Start Survey
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- Progress Bar -->
-    <div id="progressContainer" class="max-w-4xl mx-auto px-6 -mt-6 mb-8 sticky top-4 z-10">
-        <div class="bg-white rounded-lg shadow-lg p-4">
-            <div class="flex justify-between text-sm text-gray-600 mb-2">
-                <span>Progress</span>
-                <span id="progressText">0 of 30 questions</span>
-            </div>
-            <div class="bg-gray-200 rounded-full h-3">
-                <div id="progressBar" class="progress-bar bg-gradient-to-r from-blue-500 to-teal-500 h-3 rounded-full" style="width: 0%"></div>
-            </div>
+    <div
+      id="progressContainer"
+      class="hidden max-w-4xl mx-auto px-6 mt-8 mb-8 sticky top-4 z-10"
+    >
+      <div class="bg-white rounded-lg shadow-lg p-4">
+        <div class="flex justify-between text-sm text-gray-600 mb-2">
+          <span>Progress</span>
+          <span id="progressText">0 of 30 questions</span>
         </div>
+        <div class="bg-gray-200 rounded-full h-3">
+          <div
+            id="progressBar"
+            class="progress-bar bg-gradient-to-r from-blue-500 to-teal-500 h-3 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
     </div>
 
     <!-- Main Content -->
-    <main class="max-w-4xl mx-auto px-6 pb-12">
-        <!-- Instructions -->
-        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-            <h2 class="text-xl font-semibold mb-4">Instructions</h2>
-            <p class="text-gray-700 mb-4">
-                For each statement below, indicate how strongly you agree or disagree. There are no right or wrong answers.
-            </p>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-center">
-                <div class="bg-red-50 p-2 rounded"><div class="font-semibold text-red-700">1</div><div class="text-red-600">Strongly Disagree</div></div>
-                <div class="bg-orange-50 p-2 rounded"><div class="font-semibold text-orange-700">2</div><div class="text-orange-600">Disagree</div></div>
-                <div class="bg-gray-50 p-2 rounded"><div class="font-semibold text-gray-700">3</div><div class="text-gray-600">Neutral</div></div>
-                <div class="bg-blue-50 p-2 rounded"><div class="font-semibold text-blue-700">4</div><div class="text-blue-600">Agree</div></div>
-                <div class="bg-green-50 p-2 rounded"><div class="font-semibold text-green-700">5</div><div class="text-green-600">Strongly Agree</div></div>
-            </div>
+    <main id="mainContent" class="hidden max-w-4xl mx-auto px-6 pb-12">
+      <!-- Instructions -->
+      <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4">Instructions</h2>
+        <p class="text-gray-700 mb-4">
+          For each statement below, indicate how strongly you agree or disagree
+          in relation to
+          <span id="careerDisplay" class="font-semibold text-blue-600"></span>.
+          There are no right or wrong answers.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm text-center">
+          <div class="bg-red-50 p-2 rounded">
+            <div class="font-semibold text-red-700">1</div>
+            <div class="text-red-600">Strongly Disagree</div>
+          </div>
+          <div class="bg-orange-50 p-2 rounded">
+            <div class="font-semibold text-orange-700">2</div>
+            <div class="text-orange-600">Disagree</div>
+          </div>
+          <div class="bg-gray-50 p-2 rounded">
+            <div class="font-semibold text-gray-700">3</div>
+            <div class="text-gray-600">Neutral</div>
+          </div>
+          <div class="bg-blue-50 p-2 rounded">
+            <div class="font-semibold text-blue-700">4</div>
+            <div class="text-blue-600">Agree</div>
+          </div>
+          <div class="bg-green-50 p-2 rounded">
+            <div class="font-semibold text-green-700">5</div>
+            <div class="text-green-600">Strongly Agree</div>
+          </div>
         </div>
+      </div>
 
-        <!-- Survey Form -->
-        <form id="surveyForm">
-            <!-- Dynamically generated sections will go here -->
-        </form>
+      <!-- Survey Form -->
+      <form id="surveyForm">
+        <!-- Dynamically generated sections will go here -->
+      </form>
 
-        <!-- Submit Button -->
-        <div class="mt-8 text-center">
-            <button type="submit" form="surveyForm" class="bg-gradient-to-r from-blue-600 to-teal-600 text-white font-bold py-3 px-12 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
-                Analyze My Results
-            </button>
-        </div>
+      <!-- Submit Button -->
+      <div class="mt-8 text-center">
+        <button
+          type="submit"
+          form="surveyForm"
+          class="bg-gradient-to-r from-blue-600 to-teal-600 text-white font-bold py-3 px-12 rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+        >
+          Analyze My Results
+        </button>
+      </div>
     </main>
 
     <!-- Results Section -->
     <div id="resultsSection" class="hidden max-w-4xl mx-auto px-6 pb-12">
-        <!-- Results will be dynamically inserted here -->
+      <!-- Results will be dynamically inserted here -->
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // --- DATA ---
-            const surveyData = [
-                {
-                    title: "Interest & Passion",
-                    description: "This measures your intrinsic motivation and enjoyment for the work itself.",
-                    color: "text-blue-700",
-                    questions: [
-                        "The day-to-day tasks and responsibilities of this job seem genuinely interesting to me.",
-                        "I am passionate about the industry or field this career is in.",
-                        "This career aligns with my personal hobbies or things I enjoy doing in my free time.",
-                        "The work feels meaningful and purposeful to me.",
-                        "I can see myself enthusiastically talking to others about my work."
-                    ]
-                },
-                {
-                    title: "Skills & Strengths Alignment",
-                    description: "This measures how well the career utilizes your natural talents and developed skills.",
-                    color: "text-teal-700",
-                    questions: [
-                        "This career plays to my natural strengths and abilities.",
-                        "I already possess most of the core hard skills (technical, software, etc.) required for entry.",
-                        "I am confident I can develop or learn any skills I currently lack for this role.",
-                        "The required tasks are challenging in a way that feels stimulating, not overwhelming.",
-                        "My personality and soft skills (e.g., communication, teamwork) are a good match for this career's culture."
-                    ]
-                },
-                {
-                    title: "Lifestyle & Well-being",
-                    description: "This measures the impact this career will have on your overall quality of life.",
-                    color: "text-green-700",
-                    questions: [
-                        "The typical work-life balance in this career is acceptable to me.",
-                        "The common work stressors associated with this job are manageable for my personality.",
-                        "The physical work environment (e.g., office, remote, outdoors) is one I would thrive in.",
-                        "This career will allow me to live in a location where I want to live.",
-                        "The typical schedule and hours would not negatively impact my personal relationships or health."
-                    ]
-                },
-                {
-                    title: "Values & Culture Fit",
-                    description: "This measures the alignment between the career's common environment and your core values.",
-                    color: "text-yellow-700",
-                    questions: [
-                        "The values of this industry/profession (e.g., innovation, service, integrity) align with my personal values.",
-                        "The culture in most workplaces for this career seems like one where I would fit in.",
-                        "I respect and would be proud of the title and the work associated with this career.",
-                        "This career offers a sense of community and camaraderie I desire.",
-                        "I would feel comfortable with the typical dress code and professional expectations."
-                    ]
-                },
-                {
-                    title: "Practicalities & Logistics",
-                    description: "This measures the realistic feasibility of pursuing this path.",
-                    color: "text-red-700",
-                    questions: [
-                        "The financial compensation (starting and long-term) is sufficient for my desired lifestyle.",
-                        "The job market for this career is strong, with good availability of positions.",
-                        "The path to entry (e.g., education, training, certification) is feasible for me in terms of time and cost.",
-                        "I am willing to commit to the ongoing learning or professional development required to stay relevant.",
-                        "The long-term job security and stability in this field are acceptable to me."
-                    ]
-                },
-                {
-                    title: "Long-Term Growth",
-                    description: "This measures the future potential and opportunities the career offers.",
-                    color: "text-indigo-700",
-                    questions: [
-                        "This career offers a clear path for advancement and promotion.",
-                        "There are multiple avenues and specializations I could pursue within this field if I wanted a change.",
-                        "The skills I gain in this career are valuable and transferable to other industries if needed.",
-                        "This career is likely to remain relevant and in-demand in the future (e.g., automation-resistant).",
-                        "I can envision myself still being engaged in this career in 10+ years."
-                    ]
-                }
-            ];
-
-            // --- DOM ELEMENTS ---
-            const form = document.getElementById('surveyForm');
-            const progressBar = document.getElementById('progressBar');
-            const progressText = document.getElementById('progressText');
-            const resultsSection = document.getElementById('resultsSection');
-            const mainContent = document.querySelector('main');
-
-            let totalQuestions = 0;
-
-            // --- BUILD THE FORM DYNAMICALLY ---
-            function buildForm() {
-                let questionCounter = 1;
-                surveyData.forEach(section => {
-                    const sectionDiv = document.createElement('div');
-                    sectionDiv.className = 'section-card bg-white rounded-lg shadow-lg p-6 mb-6';
-                    
-                    let questionsHTML = '';
-                    section.questions.forEach(questionText => {
-                        questionsHTML += `
-                            <div class="question-block">
-                                <p class="font-medium mb-3">${questionCounter}. ${questionText}</p>
-                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                                    ${[1, 2, 3, 4, 5].map(val => `
-                                        <label class="radio-option cursor-pointer">
-                                            <input type="radio" name="q${questionCounter}" value="${val}" class="sr-only" required>
-                                            <div class="radio-option-label text-center p-3 rounded-lg hover:bg-gray-50">${val}</div>
-                                        </label>
-                                    `).join('')}
-                                </div>
-                            </div>
-                        `;
-                        questionCounter++;
-                    });
-
-                    sectionDiv.innerHTML = `
-                        <h3 class="text-xl font-semibold mb-2 ${section.color}">${section.title}</h3>
-                        <p class="text-gray-600 mb-6">${section.description}</p>
-                        <div class="space-y-6">${questionsHTML}</div>
-                    `;
-                    form.appendChild(sectionDiv);
-                });
-                totalQuestions = questionCounter - 1;
-            }
-
-            // --- UPDATE PROGRESS BAR ---
-            function updateProgress() {
-                const checkedRadios = form.querySelectorAll('input[type="radio"]:checked');
-                const answeredCount = checkedRadios.length;
-                const progressPercentage = (answeredCount / totalQuestions) * 100;
-                
-                progressBar.style.width = `${progressPercentage}%`;
-                progressText.textContent = `${answeredCount} of ${totalQuestions} questions`;
-            }
-
-            // --- CALCULATE AND DISPLAY RESULTS ---
-            function displayResults(event) {
-                event.preventDefault();
-
-                // Validation
-                const answeredCount = form.querySelectorAll('input[type="radio"]:checked').length;
-                if (answeredCount < totalQuestions) {
-                    alert('Please answer all questions before submitting.');
-                    return;
-                }
-
-                // Calculation
-                let grandTotal = 0;
-                let sectionScores = [];
-                let questionCounter = 1;
-
-                surveyData.forEach((section, index) => {
-                    let sectionTotal = 0;
-                    for (let i = 0; i < section.questions.length; i++) {
-                        const radioValue = form.querySelector(`input[name="q${questionCounter}"]:checked`).value;
-                        sectionTotal += parseInt(radioValue);
-                        questionCounter++;
-                    }
-                    grandTotal += sectionTotal;
-                    sectionScores.push({ title: section.title, score: sectionTotal, color: section.color });
-                });
-
-                // Determine feedback
-                let resultClass, resultTitle, resultText;
-                if (grandTotal >= 120) {
-                    resultClass = 'green-light';
-                    resultTitle = 'Strong Green Light 🟢';
-                    resultText = "This career appears to be an excellent fit on almost all fronts. Your passions, skills, and practical needs align strongly with this path. It is highly recommended to pursue further research, networking, or education in this direction.";
-                } else if (grandTotal >= 90) {
-                    resultClass = 'yellow-light';
-                    resultTitle = 'Cautious Yellow Light 🟡';
-                    resultText = "This career has potential but comes with significant reservations or unknowns. Look at your low-scoring sections. Are these issues you can address (e.g., learning a new skill) or fundamental mismatches (e.g., value misalignment)? More research and introspection are needed.";
-                } else {
-                    resultClass = 'red-light';
-                    resultTitle = 'Potential Red Light 🔴';
-                    resultText = "Based on this assessment, this career path seems to be a poor fit for you at this time. The scores indicate major misalignments with your interests, skills, or lifestyle needs. It may be wise to explore other options. Use this as a diagnostic tool—ask *why* you scored certain sections low.";
-                }
-                
-                // Find strongest and weakest sections
-                const sortedScores = [...sectionScores].sort((a, b) => a.score - b.score);
-                const weakestSection = sortedScores[0];
-                const strongestSection = sortedScores[sortedScores.length - 1];
-
-                // Generate results HTML
-                resultsSection.innerHTML = `
-                    <div class="result-card bg-white rounded-lg shadow-2xl overflow-hidden">
-                        <div class="${resultClass} text-white p-8 text-center">
-                            <h2 class="text-3xl font-bold mb-2">Your Grand Total: ${grandTotal}/150</h2>
-                            <p class="text-xl font-semibold opacity-90">${resultTitle}</p>
-                        </div>
-                        <div class="p-8">
-                            <p class="text-gray-700 text-base mb-6">${resultText}</p>
-                            
-                            <h3 class="text-xl font-semibold mb-4 text-gray-800">Score Breakdown</h3>
-                            <div class="space-y-3 mb-6">
-                                ${sectionScores.map(s => `
-                                    <div class="flex items-center">
-                                        <span class="w-1/2 font-medium ${s.color}">${s.title}</span>
-                                        <div class="w-1/2 bg-gray-200 rounded-full h-4">
-                                            <div class="bg-gradient-to-r from-blue-400 to-teal-500 h-4 rounded-full text-xs text-white flex items-center justify-center font-bold" style="width: ${s.score / 25 * 100}%">${s.score}/25</div>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-
-                            <div class="grid md:grid-cols-2 gap-6 text-center">
-                                <div class="bg-green-50 p-4 rounded-lg border border-green-200">
-                                    <h4 class="font-bold text-green-800 text-lg">Your Strongest Area 💪</h4>
-                                     <p class="text-green-700">${strongestSection.title} (${strongestSection.score}/25)</p>
-                                </div>
-                                <div class="bg-red-50 p-4 rounded-lg border border-red-200">
-                                    <h4 class="font-bold text-red-800 text-lg">Area for Reflection 🤔</h4>
-                                    <p class="text-red-700">${weakestSection.title} (${weakestSection.score}/25)</p>
-                                </div>
-                            </div>
-
-                            <div class="mt-8 text-center">
-                                <button id="retakeSurvey" class="bg-gray-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-gray-700 transition-colors">
-                                    Retake Survey
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                
-                // Show results and hide form
-                mainContent.classList.add('hidden');
-                resultsSection.classList.remove('hidden');
-                window.scrollTo(0, 0);
-
-                // Add event listener for retake button
-                document.getElementById('retakeSurvey').addEventListener('click', () => {
-                    location.reload();
-                });
-            }
-
-            // --- INITIALIZATION ---
-            buildForm();
-            form.addEventListener('input', updateProgress);
-            form.addEventListener('submit', displayResults);
-        });
-    </script>
-</body>
+    <!-- Include the JavaScript file -->
+    <script src="survey.js"></script>
+  </body>
 </html>
